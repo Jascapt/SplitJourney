@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<link type="text/css" href="{{ url_for('static', filename='css/registration.css')}} " rel="stylesheet"/>
+<link href="{{ url_for('static', filename='fonts/fonts.css')}}">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+</head>
+<body>
+  <div class="tab-position">
+    <div class="tab-color">
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages">
+            {% for category,message in messages %}
+              <p class="flash {{category}}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form class="form" method="POST" action="/registration">
+          <label class="input-line"><input type="text" name="username" placeholder="Username" required></label>
+          <label class="input-line"><input  type="email" name="email" placeholder="Email" required></label>
+          <label class="input-line"><input type="password" name="password" placeholder="Password" required></label>
+          <label class="input-line"><input type="password" name="confirm-password" placeholder="Confirm your password" required></label>
+          <label class="account">Do you already have an account?<br></br>Click <a href="{{ url_for('login') }} ">here</a>.</label>
+          <button type='submit' class="input-line signmeup-button">Sign me up</button>
+
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>

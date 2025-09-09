@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<link type="text/css" href="{{ url_for('static', filename='css/styles.css')}}" rel="stylesheet" />
+<link href="{{ url_for('static', filename='fonts/fonts.css')}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SplitJourney</title>
+
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo"><img src="{{ url_for('static', filename='images/logo-without-background.png') }}"></div>
+        <div class="buttons">
+            <a class="logInButton" href="{{ url_for('login') }}">Log in</a>
+            <a class="signUpButton" href="{{ url_for('registration') }} ">Sing up</a>
+        </div>
+    </header>
+</body>
+</html>
